@@ -1,24 +1,6 @@
-# IDE
-.idea/
-.vscode/
-*.swp
-
-# Python
 __pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-.env
-
-# Test artifacts
+.pytest_cache/
 allure-results/
 allure-report/
-allure-history/
-screenshots/
-.pytest_cache/
-*.log
-
-# OS
-.DS_Store
-Thumbs.db
+venv/
+.env

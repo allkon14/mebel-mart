@@ -6,9 +6,9 @@ class CartPage(BasePage):
     # Элемент товара в корзине
     CART_ITEM = "#cartWidget .list-group-item"
     # Название товара
-    CART_ITEM_NAME = "#cartWidget .list-group-item a.font-weight-bold"
+    CART_ITEM_NAME = "a.font-weight-bold.mb-2"
     # Цена товара
-    CART_ITEM_PRICE = "#cartWidget .list-group-item .col-md-2:nth-child(2)"
+    CART_ITEM_PRICE = "div.col-md-2.py-2"
 
     def is_product_in_cart(self, product_name: str) -> bool:
         """Проверяет, есть ли товар в корзине по части названия."""

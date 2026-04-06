@@ -10,7 +10,7 @@ from config.settings import CATALOG_URL
 def test_add_to_cart(page):
     catalog_page = CatalogPage(page)
     catalog_page.navigate(CATALOG_URL)
-    catalog_page.wait_for_selector(catalog_page.PRODUCT_ITEMS)
+    catalog_page.wait_for_selector(catalog_page.PRODUCT_CARD)
 
     first_product_name = catalog_page.get_first_product_name()
     first_product_price = catalog_page.get_first_product_price()
