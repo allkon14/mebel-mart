@@ -1,4 +1,4 @@
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page
 import allure
 
 class BasePage:
@@ -32,3 +32,6 @@ class BasePage:
     def take_screenshot(self, name: str = "screenshot"):
         screenshot = self.page.screenshot()
         allure.attach(screenshot, name=name, attachment_type=allure.attachment_type.PNG)
+
+    def scroll_to_element(self, element):
+        element.scroll_into_view_if_needed()
