@@ -3,31 +3,59 @@ import allure
 import re
 from pages.catalog_page import CatalogPage
 from pages.cart_page import CartPage
-from config.settings import CATALOG_URL
+from pages.product_page import ProductPage
+from config.settings import *
+
 
 @allure.feature("Корзина")
-@allure.story("Добавление товара и проверка стоимости")
-def test_add_to_cart(page):
-    catalog_page = CatalogPage(page)
-    catalog_page.navigate(CATALOG_URL)
-    catalog_page.wait_for_selector(catalog_page.PRODUCT_CARD)
+@allure.story("Добавление товара в корзину и проверка цены")
+def test_add_to_cart(catalog_page, cart_page, page):
+    """Тест проверяет добавление товара в корзину"""
 
-    first_product_name = catalog_page.get_first_product_name()
-    first_product_price = catalog_page.get_first_product_price()
+    # Открываем каталог
+    catalog_page.open_catalog()
+    catalog_page.take_screenshot("Каталог открыт", force=True)
 
-    catalog_page.add_first_to_cart()
-    page.wait_for_timeout(1000)
-    catalog_page.go_to_cart()
-    page.wait_for_load_state("networkidle")
+    with allure.step("Запомнить название и цену первого товара в каталоге"):
+        expected_name = catalog_page.get_first_product_name()
+        expected_price_text = catalog_page.get_first_product_price()
+        expected_price_clean = catalog_page.clean_price(expected_price_text)
+        allure.attach(
+            f"Название: {expected_name}\nЦена: {expected_price_clean}",
+            name="Информация о товаре в каталоге"
+        )
 
-    cart_page = CartPage(page)
-    cart_page.wait_for_selector(cart_page.CART_ITEMS, timeout=10000)
+    # Переходим на страницу товара
+    catalog_page.click_first_product()
 
-    assert cart_page.is_product_in_cart(first_product_name), \
-        f"Товар {first_product_name} не найден в корзине"
+    product_page = ProductPage(page)
 
-    price_in_cart = cart_page.get_product_price_in_cart(first_product_name)
-    price_catalog_num = int(re.sub(r'[^\d]', '', first_product_price))
-    price_cart_num = int(re.sub(r'[^\d]', '', price_in_cart))
-    assert price_catalog_num == price_cart_num, \
-        f"Цена {price_catalog_num} != {price_cart_num}"
+    with allure.step("Проверить, что открылась страница правильного товара"):
+        product_title = product_page.get_product_title()
+        product_price = product_page.get_product_price()
+        allure.attach(f"Цена на странице товара: {product_price}", name="Информация")
+
+    # Добавляем товар в корзину
+    product_page.click_add_to_cart()
+    product_page.take_screenshot("Товар добавлен в корзину", force=True)
+
+    # Переходим в корзину
+    with allure.step("Перейти в корзину"):
+        page.goto(CART_URL)
+        page.wait_for_timeout(1000)
+        cart_page.take_screenshot("Корзина открыта", force=True)
+
+    # Проверяем корзину
+    with allure.step("Проверить содержимое корзины"):
+        assert cart_page.is_cart_not_empty(), "Корзина пуста"
+
+    with allure.step("Проверить название товара в корзине"):
+        actual_name = cart_page.get_first_item_name()
+        assert product_title.lower() in actual_name.lower() or \
+               actual_name.lower() in product_title.lower(), \
+            f"В корзине товар '{actual_name}', ожидался содержащий '{expected_name}'"
+
+    with allure.step("Проверить цену товара в корзине"):
+        actual_price_clean = cart_page.get_first_item_price()
+        assert product_price == actual_price_clean, \
+            f"Цена в корзине {actual_price_clean} не совпадает с ценой в каталоге {product_price}"

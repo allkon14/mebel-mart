@@ -1,6 +1,11 @@
 pytest>=8.0.0
-pytest-xdist>=3.5.0
-allure-pytest>=2.13.2
+pytest-xdist>=3.6.0
+allure-pytest>=2.13.5
 playwright>=1.46.0
 pytest-playwright>=0.4.3
 python-dotenv>=1.0.0
+
+wheel>=0.42.0
+greenlet>=3.0.0
+
+playwright>=1.42.0
