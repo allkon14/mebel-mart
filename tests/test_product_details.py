@@ -1,13 +1,10 @@
 import allure
-from pages.catalog_page import CatalogPage
-from pages.product_page import ProductPage
-from config.settings import *
 
 
 @allure.feature("Карточка товара")
 @allure.story("Проверка деталей товара")
 def test_product_details(catalog_page, product_page):
-    TARGET_PRODUCT = "Диван Мешковина"
+    TARGET_PRODUCT = "Диван Лидер"
 
     catalog_page.open_catalog()
     catalog_page.take_screenshot("Каталог открыт")
@@ -51,8 +48,8 @@ def test_product_details(catalog_page, product_page):
             product_page.take_screenshot(f"Найдена ширина: {width_value}")
             allure.attach(f"Найдена ширина: {width_value}", name="Информация")
 
-            assert "2200" in width_value or "2200" in width_value, \
-                f"Ожидалась ширина 2200 мм, получено '{width_value}'"
+            assert "2050" in width_value or "2050" in width_value, \
+                f"Ожидалась ширина 2050 мм, получено '{width_value}'"
 
             numeric_width = product_page.extract_numeric_value(width_value)
             allure.attach(f"Числовое значение ширины: {numeric_width} мм",

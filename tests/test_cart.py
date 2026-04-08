@@ -1,8 +1,4 @@
-import pytest
 import allure
-import re
-from pages.catalog_page import CatalogPage
-from pages.cart_page import CartPage
 from pages.product_page import ProductPage
 from config.settings import *
 

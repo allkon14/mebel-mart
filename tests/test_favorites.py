@@ -23,7 +23,6 @@ def test_add_to_favorite(catalog_page, favorite_page, page):
         )
 
         catalog_page.click_first_product_favorite()
-        # Скриншот уже есть внутри метода click_first_product_favorite
 
     # Переходим в избранное
     with allure.step("Перейти в раздел Избранное через шапку сайта"):

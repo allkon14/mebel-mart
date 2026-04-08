@@ -2,7 +2,7 @@ from pages.base_page import BasePage
 import allure
 import re
 from config.settings import *
-from typing import List, Tuple, Optional
+from typing import List, Optional
 
 class CatalogPage(BasePage):
     FILTER_BLOCK = "#filterContainer"

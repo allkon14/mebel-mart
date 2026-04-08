@@ -1,7 +1,4 @@
 import allure
-import re
-from pages.catalog_page import CatalogPage
-from config.settings import *
 
 
 @allure.feature("Фильтрация товаров")
@@ -9,7 +6,7 @@ from config.settings import *
 def test_filter_by_price(catalog_page):
     """Тест проверяет работу фильтра по цене и наличие конкретного товара"""
 
-    TARGET_PRODUCT = "Диван замша"
+    TARGET_PRODUCT = "Диван ЧБ"
     PRICE_FROM = 10000
     PRICE_TO = 20000
 

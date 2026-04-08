@@ -1,8 +1,6 @@
 import allure
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page
 from config.settings import *
-import threading
-from utils import allure_attach
 import time
 
 class BasePage:
